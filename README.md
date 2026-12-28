@@ -1,20 +1,54 @@
-# Juncts MCP server
+# Juncts: MCP server for LinkedIn, WhatsApp, Telegram, Instagram and X messages
 
 ![Juncts](./plugin/assets/icon.png)
 
-[Juncts](https://juncts.com) is one inbox for LinkedIn, X, Instagram, WhatsApp and Telegram. This hosted MCP server lets your AI assistant catch you up on what you missed, find a conversation, save reply drafts for you to review, and organize threads.
+**Is there a WhatsApp, Telegram or LinkedIn MCP server for Claude or ChatGPT?** Yes. [Juncts](https://juncts.com/?utm_source=github&utm_medium=readme&utm_campaign=s9) is an inbox for LinkedIn, WhatsApp, Telegram, Instagram and X with an MCP server, so Claude (Desktop, claude.ai, Claude Code) can catch you up, find a conversation, save reply drafts for you to review and, if you allow it, send. ChatGPT connects to the hosted server as a custom connector (steps [below](#chatgpt-not-yet-verified), not yet verified).
+
+## Price and trial
+
+- **Starter:** $7.99 a month. One connected inbox, 100 AI agent actions a week (reading is free). 14-day free trial, no card needed.
+- **Pro:** $19.99 a month. All five services and unlimited AI agent actions. No trial.
+
+## What you need
+
+- A Juncts account with an active trial or subscription.
+- A desktop Chromium browser (Chrome, Brave, Edge or Arc, version 116 or newer) with the Juncts extension and at least one connected inbox.
+- A signed-in Juncts tab, kept open while your assistant works. Juncts reaches your messages through that tab.
+
+## What it can't do
+
+- No email. Only the five services above.
+- It is not an official API. Juncts is not approved by, endorsed by or affiliated with LinkedIn, X, Meta, WhatsApp, Telegram, Anthropic or OpenAI.
+- It runs through your own signed-in session or linked device. A service can change and break a feature, and some services' terms restrict unofficial clients (WhatsApp can ban a number). See [what each service supports](https://juncts.com/docs/supported-services).
+
+## Set up in Claude Desktop
+
+1. Sign up, add the extension and connect an inbox.
+2. Download [juncts.mcpb](https://juncts.com/downloads/juncts.mcpb) (also in Juncts, Settings, Agents) and open it. Claude Desktop installs it; Node.js is not needed.
+3. In Juncts, Settings, Agents, choose what the assistant may do. **This local connection starts at Full, which includes sending.** Choose *Drafts* if you want to send everything yourself.
+4. Restart Claude Desktop, keep the Juncts tab open and ask: "Check my Juncts status, then tell me what needs a reply."
+
+This route runs a small program on your computer. To use the hosted server instead (claude.ai and Claude apps), see [Claude](#claude-claudeai-and-claude-desktop) below. More: [setup guide](https://juncts.com/docs/mcp-setup).
+
+## Services
+
+| Service | What the AI can read | What it can draft or send |
+| --- | --- | --- |
+| LinkedIn | Conversations, messages, people search, invitations | Drafts and sends; can ignore or withdraw invitations |
+| WhatsApp (linked device, QR code) | Conversations and messages | Drafts and sends. Behavior after pairing still needs wider verification on real phones |
+| Telegram (QR code) | Conversations and messages | Drafts and sends. Not yet verified end to end against a live account |
+| Instagram | Conversations, messages, message requests, people search | Drafts. Sending is built, not yet live-verified |
+| X (X Chat) | Chats, after you enter your X Chat PIN | Drafts and sends. Some write actions are not yet verified against live X |
+
+Drafts are saved in Juncts and never sent on their own. Sending needs the Full access level.
+
+## Hosted server and other clients
 
 - **Server URL:** `https://juncts.com/api/connectors/mcp` (Streamable HTTP)
 - **Auth:** OAuth 2.1 with dynamic client registration and PKCE. Discovery: `https://juncts.com/.well-known/oauth-protected-resource/api/connectors/mcp`
 - **Docs:** https://juncts.com/docs/mcp-cloud-connectors
 
-## Requirements
-
-- A Juncts account with at least one connected inbox.
-- A signed-in Juncts tab open in your browser. Juncts reaches your inbox through that open tab, so keep it open while you use the connection.
-- Node is not required for the hosted server.
-
-## Install
+Node is not required for the hosted server.
 
 ### Claude (claude.ai and Claude Desktop)
 Open Juncts, go to AI & Agents, Claude.ai, choose **Add to Claude**. Or in Claude add a custom connector with the server URL above, then sign in and pick an access level.
