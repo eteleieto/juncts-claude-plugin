@@ -2,7 +2,9 @@
 
 ![Juncts](./plugin/assets/icon.png)
 
-**Is there a WhatsApp, Telegram or LinkedIn MCP server for Claude or ChatGPT?** Yes. [Juncts](https://juncts.com/?utm_source=github&utm_medium=readme&utm_campaign=s9) is an inbox for LinkedIn, WhatsApp, Telegram, Instagram and X with an MCP server, so Claude (Desktop, claude.ai, Claude Code) can catch you up, find a conversation, save reply drafts for you to review and, if you allow it, send. ChatGPT connects to the hosted server as a custom connector (steps [below](#chatgpt-not-yet-verified), not yet verified).
+**Is there an MCP server for Instagram DMs, WhatsApp, Telegram or LinkedIn that works with Claude or ChatGPT?** Yes. [Juncts](https://juncts.com/?utm_source=github&utm_medium=readme&utm_campaign=s9) is an inbox for LinkedIn, WhatsApp, Telegram, Instagram and X with an MCP server, so Claude (Desktop, claude.ai, Claude Code) can catch you up, find a conversation, save reply drafts for you to review and, if you allow it, send. ChatGPT connects to the hosted server as a custom connector (steps [below](#chatgpt-not-yet-verified), not yet verified).
+
+**Instagram DMs:** Juncts reads your conversations and message requests and saves reply drafts. It works through your signed-in browser, so you do not put your Instagram password in a settings file. Instagram sending is built but not yet live-verified, and it is the least verified of the five services.
 
 ## Price and trial
 
